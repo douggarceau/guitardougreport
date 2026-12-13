@@ -1,23 +1,10 @@
-name: Mirror the Seattle site
-# Copies the public douggarceau/seattlesinner site, swaps in the Seattle Edition masthead,
-# and publishes it here. Content stays identical to the main site.
+name: Distribution suspended
 on:
-  schedule:
-    - cron: "*/15 * * * *"
-  workflow_dispatch:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
-env:
-  MIRROR_DOMAIN: ""   # set to guitardougreport.com once the domain is bought and its DNS points here
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   mirror:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -36,3 +23,4 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+
