@@ -24,7 +24,7 @@ print('patched masthead; domain =', domain or '(none yet)')
 if not domain:
     from pathlib import Path
     root = Path(site)
-    for name in ['index.html', 'support.html', 'theme27.js', 'press.js']:
+    for name in ['index.html', 'support.html', 'theme27.js', 'press.js', 'imx.js']:
         path = root / name
         if not path.is_file():
             continue
