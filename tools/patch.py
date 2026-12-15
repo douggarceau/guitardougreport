@@ -17,3 +17,19 @@ open(p, 'w').write(h2)
 for junk in ['.github', '.git']:
     shutil.rmtree(os.path.join(site, junk), ignore_errors=True)
 print('patched masthead; domain =', domain or '(none yet)')
+
+
+# Project Pages serves this mirror in /guitardougreport/. Keep its local
+# assets and support links inside that path when there is no custom domain.
+if not domain:
+    from pathlib import Path
+    root = Path(site)
+    for name in ['index.html', 'support.html', 'theme27.js', 'press.js']:
+        path = root / name
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding='utf-8')
+        updated = re.sub(r"""(?<!\+)(["'])/(independent-media/|app/|accounts/|imx\.js\b|feed\.xml\b)""",
+                         r'\1./\2', text)
+        if updated != text:
+            path.write_text(updated, encoding='utf-8')
