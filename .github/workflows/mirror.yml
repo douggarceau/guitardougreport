@@ -1,6 +1,5 @@
 name: Mirror the Seattle site
-# Copies the public douggarceau/seattlesinner site, swaps in the Seattle Edition masthead,
-# and publishes it here. Content stays identical to the main site.
+# Publishes the shared Seattle site from douggarceau/seattlesinner.
 on:
   schedule:
     - cron: "*/15 * * * *"
@@ -29,7 +28,7 @@ jobs:
           repository: douggarceau/seattlesinner
           ref: main
           path: site
-      - run: python3 tools/patch.py site overlay
+      - run: python3 tools/patch.py site
       - uses: actions/configure-pages@v5
       # Use the same Jekyll exclusions as the canonical Seattle site.
       - uses: actions/jekyll-build-pages@v1
@@ -40,7 +39,7 @@ jobs:
         run: |
           set -eu
           test -s _site/index.html
-          test -s _site/img/masthead-edition.png
+          test -s _site/img/masthead.png
           if [ -n "$(find _site \( -iname research -o -iname tools -o -iname tests -o -iname .git -o -iname .github -o -iname AGENTS.md -o -iname CLAUDE.md -o -iname README.md \) -print -quit)" ]; then
             echo "Internal materials found: refusing to publish."
             exit 1
